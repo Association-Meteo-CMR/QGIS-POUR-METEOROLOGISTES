@@ -622,6 +622,7 @@
                 <a href="#presentation">Présentation</a>
                 <a href="#prerequis">1. Prérequis</a>
                 <a href="#environnement">2. Environnement</a>
+                <a href="#donnees-formation">Données de la formation</a>
                 <a href="#logiciels">3. Logiciels</a>
                 <a href="#installation">4. Installation</a>
                 <a href="#configuration">5. Configuration</a>
@@ -1023,6 +1024,157 @@
                 </ul>
 
             </section>
+
+
+            <!-- DONNEES DE LA FORMATION -->
+
+            <section class="card" id="donnees-formation">
+
+                <div class="kicker">À télécharger avant la session</div>
+
+                <h2>Préparation des données de la formation</h2>
+
+                <p class="lead">
+                    Deux archives de données sont mises à la disposition des participants.
+                    Veuillez les télécharger et les extraire avant le début de la formation
+                    afin de pouvoir suivre directement les manipulations pratiques dans QGIS.
+                </p>
+
+                <div class="callout warning">
+                    <strong>À faire avant la formation :</strong><br>
+                    téléchargez les deux fichiers <strong>RFE.zip</strong> et
+                    <strong>Stations data.zip</strong>, puis extrayez leur contenu
+                    dans le dossier <strong>FORMATION_QGIS_METEO/donnees/observations/</strong>.
+                </div>
+
+                <h3>1. Télécharger les deux archives depuis Google Drive</h3>
+
+                <p>
+                    Ouvrez le dossier partagé de l'AMECAM en cliquant sur le lien ci-dessous.
+                    Vous y trouverez les deux archives à télécharger.
+                </p>
+
+                <div class="resource">
+                    <div>
+                        <a href="https://drive.google.com/drive/folders/1B8ae_bThZpE-kzBe8j1KjiFLv6w-HT67?usp=drive_link"
+                           target="_blank" rel="noopener noreferrer">
+                            Ouvrir le dossier des données sur Google Drive
+                        </a>
+                        <small>
+                            Dossier partagé contenant RFE.zip et Stations data.zip.
+                        </small>
+                    </div>
+                    <span class="pill">Google Drive</span>
+                </div>
+
+                <ol>
+                    <li>Ouvrez le lien Google Drive ci-dessus.</li>
+                    <li>Repérez le fichier <strong>RFE.zip</strong>, faites un clic droit dessus, puis choisissez <strong>Télécharger</strong>.</li>
+                    <li>Répétez la même opération pour <strong>Stations data.zip</strong>.</li>
+                    <li>Attendez la fin des deux téléchargements. Selon la taille des fichiers et la qualité de votre connexion, cette opération peut prendre plusieurs minutes.</li>
+                </ol>
+
+                <div class="callout">
+                    <strong>Important :</strong><br>
+                    Téléchargez bien les deux archives. Ne vous contentez pas de télécharger
+                    un raccourci Google Drive et ne modifiez pas les noms des fichiers ZIP.
+                    Si Google Drive affiche un aperçu, utilisez l'icône de téléchargement
+                    ou le menu « Télécharger ».
+                </div>
+
+                <h3>2. Créer le dossier de destination</h3>
+
+                <p>
+                    Sur votre ordinateur, ouvrez le dossier <strong>Documents</strong>
+                    (ou l'emplacement où vous avez créé votre répertoire de formation).
+                    Vérifiez que l'arborescence suivante existe. Si le dossier
+                    <strong>observations</strong> n'existe pas encore, créez-le.
+                </p>
+
+                <div class="codewrap">
+                    <div class="codehead">
+                        <span>Emplacement attendu des données</span>
+                        <button class="copy" type="button"
+                            data-copy="FORMATION_QGIS_METEO/
+└── donnees/
+    └── observations/
+        ├── RFE/
+        └── Stations_data/">
+                            Copier
+                        </button>
+                    </div>
+                    <pre><code>FORMATION_QGIS_METEO/
+└── donnees/
+    └── observations/
+        ├── RFE/
+        └── Stations_data/</code></pre>
+                </div>
+
+                <p>
+                    Pour garder les deux jeux de données bien séparés, créez dans
+                    <strong>observations</strong> deux sous-dossiers nommés
+                    <strong>RFE</strong> et <strong>Stations_data</strong>.
+                </p>
+
+                <h3>3. Extraire les fichiers ZIP</h3>
+
+                <p>
+                    Les fichiers ZIP sont des archives compressées. Il faut extraire
+                    leur contenu avant de les utiliser dans QGIS. Ne travaillez pas
+                    directement à l'intérieur des fichiers ZIP.
+                </p>
+
+                <div class="grid">
+                    <div class="mini">
+                        <strong>Windows 10/11</strong>
+                        <ol>
+                            <li>Ouvrez le dossier où les fichiers ZIP ont été téléchargés (généralement « Téléchargements »).</li>
+                            <li>Faites un clic droit sur <strong>RFE.zip</strong>.</li>
+                            <li>Choisissez « Extraire tout… », puis indiquez le dossier <strong>FORMATION_QGIS_METEO/donnees/observations/RFE/</strong>.</li>
+                            <li>Recommencez avec <strong>Stations data.zip</strong> en choisissant le dossier <strong>Stations_data/</strong>.</li>
+                        </ol>
+                    </div>
+                    <div class="mini">
+                        <strong>Ubuntu / Linux</strong>
+                        <ol>
+                            <li>Ouvrez le gestionnaire de fichiers et repérez les deux archives téléchargées.</li>
+                            <li>Faites un clic droit sur <strong>RFE.zip</strong>, puis choisissez « Extraire vers… ».</li>
+                            <li>Sélectionnez le dossier <strong>observations/RFE/</strong>.</li>
+                            <li>Répétez l'opération pour <strong>Stations data.zip</strong> vers <strong>observations/Stations_data/</strong>.</li>
+                        </ol>
+                    </div>
+                    <div class="mini">
+                        <strong>macOS</strong>
+                        Double-cliquez sur chaque archive ZIP pour l'extraire. Déplacez ensuite le contenu extrait dans le sous-dossier correspondant : <strong>RFE</strong> ou <strong>Stations_data</strong>.
+                    </div>
+                </div>
+
+                <h3>4. Vérifier l'organisation finale</h3>
+
+                <p>
+                    À la fin de l'opération, les fichiers extraits doivent se trouver
+                    dans les deux sous-dossiers prévus. Les archives ZIP originales
+                    peuvent rester dans « Téléchargements » ou être conservées dans
+                    un dossier d'archives ; elles ne remplacent pas les fichiers extraits.
+                </p>
+
+                <div class="callout success">
+                    <strong>Vérification avant la formation</strong><br>
+                    Ouvrez <strong>FORMATION_QGIS_METEO/donnees/observations/</strong>
+                    et vérifiez que les dossiers <strong>RFE</strong> et
+                    <strong>Stations_data</strong> contiennent bien les fichiers extraits.
+                    Ne renommez pas les fichiers de données et ne les déplacez plus après
+                    cette vérification.
+                </div>
+
+                <p class="note">
+                    Si Google Drive vous demande une autorisation ou indique que vous
+                    n'avez pas accès aux fichiers, contactez l'équipe organisatrice
+                    avant le début de la formation.
+                </p>
+
+            </section>
+
 
             <!-- LOGICIELS -->
 

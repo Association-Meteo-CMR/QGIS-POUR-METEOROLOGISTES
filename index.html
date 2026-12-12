@@ -1,0 +1,1750 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Documentation technique et ressources pédagogiques de l'Association des Météorologues du Cameroun (AMECAM).">
+
+    <meta name="author" content="Association des Météorologues du Cameroun">
+
+    <title>Documentation technique | AMECAM</title>
+
+    <style>
+        :root {
+            --navy: #102a43;
+            --blue: #1769aa;
+            --cyan: #19a7ce;
+            --gold: #e5ad36;
+            --ink: #243447;
+            --muted: #627487;
+            --paper: #ffffff;
+            --bg: #f2f6fa;
+            --line: #dce5ee;
+            --soft: #eaf4fb;
+            --green: #eaf7f0;
+            --red: #fff3ed;
+            --shadow: 0 12px 34px rgba(16, 42, 67, .08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 92px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.7 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        a {
+            color: var(--blue);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* EN-TETE */
+
+        .topbar {
+            background: var(--navy);
+            color: white;
+            padding: 12px 22px;
+        }
+
+        .topinner {
+            max-width: 1180px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            letter-spacing: .04em;
+        }
+
+        .logo {
+            display: block;
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            flex-shrink: 0;
+            background: transparent;
+        }
+
+        .topmeta {
+            font-size: 12px;
+            color: #c9d8e6;
+            text-align: right;
+        }
+
+        /* BANNIERE PRINCIPALE */
+
+        .hero {
+            background: linear-gradient(120deg, #102a43 0%, #145b91 58%, #168db1 100%);
+            color: #fff;
+            padding: 56px 22px 48px;
+        }
+
+        .hero-inner {
+            max-width: 1180px;
+            margin: auto;
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            letter-spacing: .16em;
+            font-size: 12px;
+            font-weight: 800;
+            color: #b9e7f5;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            line-height: 1.13;
+            margin: 12px 0 14px;
+            max-width: 850px;
+        }
+
+        .hero p {
+            max-width: 760px;
+            color: #e0edf5;
+            margin: 0;
+            font-size: 17px;
+        }
+
+        .hero-tags {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+        .tag {
+            border: 1px solid #ffffff55;
+            background: #ffffff12;
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 12px;
+            color: white;
+        }
+
+        /* STRUCTURE PRINCIPALE */
+
+        .layout {
+            max-width: 1180px;
+            margin: 28px auto;
+            padding: 0 18px;
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        /* MENU LATERAL */
+
+        .sidebar {
+            position: sticky;
+            top: 18px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar h2 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: var(--muted);
+            margin: 0 0 10px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 7px 9px;
+            border-radius: 7px;
+            color: #334e68;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover {
+            background: var(--soft);
+            text-decoration: none;
+        }
+
+        /* CONTENU */
+
+        .content {
+            min-width: 0;
+        }
+
+        .card {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 26px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .intro {
+            border-top: 4px solid var(--gold);
+        }
+
+        h2 {
+            color: var(--navy);
+            font-size: 25px;
+            line-height: 1.25;
+            margin: 0 0 15px;
+        }
+
+        h3 {
+            font-size: 18px;
+            color: #174d75;
+            margin: 22px 0 8px;
+        }
+
+        p {
+            margin: 9px 0 13px;
+        }
+
+        .lead {
+            font-size: 17px;
+            color: #40566b;
+        }
+
+        .kicker {
+            color: var(--blue);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            font-size: 11px;
+        }
+
+        /* BLOCS ET GRILLES */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+            margin: 16px 0;
+        }
+
+        .mini {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 15px;
+            background: #fbfdff;
+        }
+
+        .mini strong {
+            display: block;
+            color: var(--navy);
+            margin-bottom: 3px;
+        }
+
+        .callout {
+            border-left: 4px solid var(--cyan);
+            background: var(--soft);
+            padding: 14px 16px;
+            border-radius: 0 9px 9px 0;
+            margin: 16px 0;
+        }
+
+        .callout.warning {
+            border-color: var(--gold);
+            background: #fff8e8;
+        }
+
+        .callout.success {
+            border-color: #299b67;
+            background: var(--green);
+        }
+
+        .callout.danger {
+            border-color: #d46a42;
+            background: var(--red);
+        }
+
+        ul, ol {
+            padding-left: 23px;
+        }
+
+        li {
+            margin: 5px 0;
+        }
+
+        .placeholder {
+            border: 1px dashed #9db5c8;
+            background: #f8fbfd;
+            color: #526a7e;
+            padding: 14px;
+            border-radius: 9px;
+        }
+
+        /* BLOCS DE CODE */
+
+        .codewrap {
+            position: relative;
+            background: #102a43;
+            border-radius: 10px;
+            margin: 14px 0;
+            overflow: hidden;
+        }
+
+        .codehead {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #b8d4e8;
+            font-size: 12px;
+            padding: 8px 13px;
+            background: #183b59;
+            gap: 10px;
+        }
+
+        .copy {
+            border: 1px solid #6c8ca5;
+            background: transparent;
+            color: white;
+            border-radius: 6px;
+            padding: 4px 9px;
+            cursor: pointer;
+        }
+
+        .copy:hover {
+            background: #ffffff1a;
+        }
+
+        .copy:focus-visible,
+        a:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+        pre {
+            margin: 0;
+            padding: 16px;
+            color: #e8f4fb;
+            overflow-x: auto;
+            font: 13px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace;
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        }
+
+        /* RESSOURCES */
+
+        .resource {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 12px 14px;
+            margin: 9px 0;
+        }
+
+        .resource small {
+            display: block;
+            color: var(--muted);
+        }
+
+        .resource a {
+            font-weight: 700;
+        }
+
+        .pill {
+            white-space: nowrap;
+            border-radius: 999px;
+            background: var(--soft);
+            padding: 3px 9px;
+            color: #175d8b;
+            font-size: 11px;
+        }
+
+        /* TABLEAUX */
+
+        .tablewrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tablewrap table {
+            min-width: 620px;
+        }
+
+        .content img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 14px;
+            margin: 14px 0;
+        }
+
+        th, td {
+            border: 1px solid var(--line);
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #edf4f9;
+            color: var(--navy);
+        }
+
+        /* PIED DE PAGE */
+
+        .footer {
+            background: var(--navy);
+            color: #d6e3ed;
+            text-align: center;
+            padding: 25px 18px;
+            margin-top: 42px;
+            font-size: 13px;
+        }
+
+        .footer strong {
+            color: white;
+        }
+
+        .backtop {
+            display: inline-block;
+            margin-top: 12px;
+            color: #bce9f5;
+        }
+
+        .note {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* AFFICHAGE SUR TABLETTES ET TELEPHONES */
+
+        @media (max-width: 850px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .sidebar nav {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 2px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .hero {
+                padding: 40px 20px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .topbar {
+                padding: 12px 15px;
+            }
+
+            .topinner {
+                align-items: flex-start;
+            }
+
+            .brand {
+                font-size: 12px;
+                gap: 8px;
+            }
+
+            .logo {
+                width: 55px;
+                height: 55px;
+            }
+
+            .topmeta {
+                font-size: 10px;
+            }
+
+            .sidebar nav {
+                grid-template-columns: 1fr;
+            }
+
+            .resource {
+                flex-direction: column;
+            }
+        }
+
+        /* IMPRESSION */
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .topbar,
+            .sidebar,
+            .copy,
+            .backtop {
+                display: none !important;
+            }
+
+            .hero {
+                background: white;
+                color: #102a43;
+                padding: 20px 0;
+            }
+
+            .hero p,
+            .eyebrow {
+                color: #334e68;
+            }
+
+            .layout {
+                display: block;
+                margin: 0;
+                padding: 0;
+            }
+
+            .card {
+                box-shadow: none;
+                break-inside: avoid;
+                border: 1px solid #bbb;
+            }
+
+            .footer {
+                background: white;
+                color: #333;
+                border-top: 1px solid #bbb;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <!-- EN-TETE AMECAM -->
+
+    <header class="topbar">
+        <div class="topinner">
+
+            <div class="brand">
+
+                <img
+                    src="./images/amecam.png"
+                    alt="Logo officiel de l'AMECAM"
+                    class="logo"
+                >
+
+                <div>
+                    ASSOCIATION DES MÉTÉOROLOGUES<br>
+                    DU CAMEROUN
+                </div>
+
+            </div>
+
+            <div class="topmeta">
+                DOCUMENTATION TECHNIQUE<br>
+                Ressources pédagogiques et informatiques
+            </div>
+
+        </div>
+    </header>
+
+    <!-- BANNIERE PRINCIPALE -->
+
+    <section class="hero">
+        <div class="hero-inner">
+
+            <div class="eyebrow">
+                AMECAM · Centre de ressources
+            </div>
+
+            <h1>Guide technique de formation</h1>
+
+            <p>
+                Préparation du poste, installation de QGIS et premières manipulations
+                de données météorologiques et géographiques.
+            </p>
+
+            <div class="hero-tags">
+                <span class="tag">Guide pratique</span>
+                <span class="tag">Procédures pas à pas</span>
+                <span class="tag">Ressources téléchargeables</span>
+                <span class="tag">Guide pratique · Décembre 2026</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- STRUCTURE PRINCIPALE -->
+
+    <div class="layout">
+
+        <!-- SOMMAIRE -->
+
+        <aside class="sidebar">
+
+            <h2>Sommaire</h2>
+
+            <nav aria-label="Sommaire de la documentation">
+
+                <a href="#presentation">Présentation</a>
+                <a href="#prerequis">1. Prérequis</a>
+                <a href="#environnement">2. Environnement</a>
+                <a href="#donnees-formation">Données de la formation</a>
+                <a href="#logiciels">3. Logiciels</a>
+                <a href="#installation">4. Installation</a>
+                <a href="#configuration">5. Configuration</a>
+                <a href="#verification">6. Vérification</a>
+                <a href="#depannage">7. Dépannage</a>
+                <a href="#ressources">8. Ressources</a>
+                <a href="#support">9. Assistance</a>
+
+            </nav>
+
+        </aside>
+
+        <!-- CONTENU -->
+
+        <main class="content">
+
+            <!-- PRESENTATION -->
+
+            <section class="card intro" id="presentation">
+
+                <div class="kicker">Bienvenue</div>
+
+                <h2>À propos de ce guide</h2>
+
+                <p class="lead">
+                    Ce document constitue le support documentaire des formations
+                    organisées ou accompagnées par l'AMECAM. Il rassemble les
+                    consignes, logiciels, procédures d'installation et ressources
+                    nécessaires au suivi des travaux pratiques.
+                </p>
+
+                <div class="callout success">
+                    <strong>Objectif du guide</strong><br>
+                    Suivre les étapes de préparation, d'installation et de vérification
+                    présentées ci-dessous afin de disposer d'un environnement QGIS
+                    opérationnel avant les travaux pratiques.
+                </div>
+
+                <div class="grid">
+
+                    <div class="mini">
+                        <strong>Formation</strong>
+                        QGIS pour Météorologiste
+                    </div>
+
+                    <div class="mini">
+                        <strong>Dates et lieu</strong>
+                        Samedi, 12 décembre 2026 · en ligne
+                    </div>
+
+                    <div class="mini">
+                        <strong>Public cible</strong>
+                        météorologistes, climatologues, étudiants et professionnels des sciences de l'environnement
+                    </div>
+
+                    <div class="mini">
+                        <strong>Responsable technique</strong>
+                        NDICHOUT MOLOU Emmanuel Lamblun, Ingénieur de la Météorologie, Président de l'AMECAM, Chef de Service de la Prévention des Catastrophes d'Origine Météorologique à la Direction de la Météorologie Nationale du Cameroun, Téléphone : +237 655351500 ; Email : ndilou3005@gmail.com
+                    </div>
+
+                </div>
+
+            </section>
+
+        
+<!-- PREREQUIS -->
+
+<section class="card" id="prerequis">
+
+    <div class="kicker">Avant de commencer</div>
+
+    <h2>1. Configuration requise et prérequis</h2>
+
+    <p>
+        La formation « QGIS pour météorologiste » est accessible aux participants
+        utilisant Windows, Linux ou macOS. Il n'est donc pas obligatoire
+        d'avoir Ubuntu installé pour participer à cette formation.
+        QGIS est un logiciel multiplateforme qui fonctionne sur ces différents
+        systèmes d'exploitation.
+    </p>
+
+    <div class="callout success">
+        <strong>Windows ou Ubuntu : les deux conviennent !</strong><br>
+        Les participants peuvent utiliser leur ordinateur habituel sous
+        Windows 10/11 (64 bits), Ubuntu ou une autre distribution Linux
+        compatible, ou macOS. L'installation d'Ubuntu n'est pas une condition
+        préalable à la participation.
+    </div>
+
+    <h3>1.1. Configuration matérielle de l'ordinateur</h3>
+
+    <p>
+        QGIS peut fonctionner sur des ordinateurs de configuration modeste.
+        Toutefois, les travaux pratiques en météorologie peuvent nécessiter
+        la manipulation de données géographiques volumineuses, notamment
+        des images satellitaires, des données de précipitations, des champs
+        de température, des données de réanalyse et des fichiers raster.
+        Il est donc préférable de disposer d'un ordinateur suffisamment
+        performant pour travailler confortablement.
+    </p>
+
+    <div class="tablewrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Composant</th>
+                    <th>Configuration minimale conseillée</th>
+                    <th>Configuration recommandée</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Système d'exploitation</td>
+                    <td>Windows 10/11 (64 bits), Linux ou macOS compatible</td>
+                    <td>Windows 11 (64 bits), Ubuntu 22.04/24.04 LTS ou macOS récent compatible</td>
+                </tr>
+
+                <tr>
+                    <td>Processeur (CPU)</td>
+                    <td>Processeur double cœur</td>
+                    <td>Processeur quatre cœurs ou plus</td>
+                </tr>
+
+                <tr>
+                    <td>Mémoire vive (RAM)</td>
+                    <td>8 Go</td>
+                    <td>16 Go ou plus</td>
+                </tr>
+
+                <tr>
+                    <td>Espace disque disponible</td>
+                    <td>10 Go libres</td>
+                    <td>20 à 30 Go libres ou davantage</td>
+                </tr>
+
+                <tr>
+                    <td>Type de stockage</td>
+                    <td>Disque dur HDD ou SSD</td>
+                    <td>Disque SSD</td>
+                </tr>
+
+                <tr>
+                    <td>Carte graphique</td>
+                    <td>Carte graphique intégrée compatible</td>
+                    <td>Carte graphique intégrée récente ou dédiée</td>
+                </tr>
+
+                <tr>
+                    <td>Écran</td>
+                    <td>Résolution de 1366 × 768 pixels</td>
+                    <td>Résolution Full HD (1920 × 1080 pixels) ou supérieure</td>
+                </tr>
+
+                <tr>
+                    <td>Connexion Internet</td>
+                    <td>Connexion stable permettant de suivre la visioconférence et de télécharger les fichiers</td>
+                    <td>Connexion haut débit stable</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p class="note">
+        Remarque : ces configurations sont des recommandations pratiques
+        pour la formation et la manipulation de données géospatiales.
+        Elles ne constituent pas les exigences matérielles minimales
+        officielles du logiciel QGIS.
+    </p>
+
+    <h3>1.2. Logiciel à installer avant la formation</h3>
+
+    <p>
+        Chaque participant doit disposer d'une installation fonctionnelle
+        de QGIS sur son ordinateur avant le début des travaux pratiques.
+        Pour garantir une meilleure stabilité et limiter les différences
+        entre les environnements de travail, il est recommandé d'utiliser
+        la version stable à support à long terme (LTR) de QGIS.
+    </p>
+
+    <div class="resource">
+
+        <div>
+            <a href="https://qgis.org/download/" target="_blank" rel="noopener noreferrer">
+                Télécharger QGIS
+            </a>
+            <small>
+                Site officiel de téléchargement. Choisir l'installateur
+                correspondant à son système d'exploitation et privilégier
+                la version LTR.
+            </small>
+        </div>
+
+        <span class="pill">Obligatoire</span>
+
+    </div>
+
+    <div class="callout warning">
+        <strong>Important :</strong><br>
+        Il n'est pas nécessaire d'installer Ubuntu, de créer une machine
+        virtuelle Linux ou de formater son ordinateur pour cette formation.
+        Les participants travaillant sous Windows peuvent installer et
+        utiliser directement QGIS.
+    </div>
+
+    <h3>1.3. Autres éléments nécessaires</h3>
+
+    <p>
+        En complément de l'ordinateur et du logiciel, chaque participant
+        devra prévoir les éléments suivants :
+    </p>
+
+    <ul>
+        <li>
+            Une souris d'ordinateur, de préférence avec molette,
+            pour faciliter la navigation et la manipulation des couches
+            cartographiques.
+        </li>
+
+        <li>
+            Un accès à Internet suffisamment stable pour participer
+            à la formation en ligne et télécharger les ressources
+            pédagogiques.
+        </li>
+
+        <li>
+            Un casque ou des écouteurs avec microphone pour suivre
+            les explications et interagir avec le formateur.
+        </li>
+
+        <li>
+            Des droits d'installation ou un accès à un compte
+            administrateur sur l'ordinateur.
+        </li>
+
+        <li>
+            Un espace de stockage organisé pour conserver les données
+            météorologiques, les exercices et les cartes produites.
+        </li>
+
+    </ul>
+
+    <div class="callout">
+        <strong>Conseil aux participants :</strong><br>
+        Il est vivement recommandé d'installer QGIS et de vérifier
+        son bon fonctionnement avant le jour de la formation.
+        Les participants sont également invités à télécharger le logiciel
+        à l'avance afin d'éviter les difficultés liées à une connexion
+        Internet lente pendant la session.
+    </div>
+
+</section>
+
+
+            <!-- ENVIRONNEMENT -->
+
+            <section class="card" id="environnement">
+
+                <div class="kicker">Préparation du poste</div>
+
+                <h2>2. Préparation de l'environnement de travail</h2>
+
+                <p>
+                    Cette étape permet de préparer l'ordinateur, d'organiser les
+                    fichiers de la formation et de vérifier que QGIS pourra accéder
+                    correctement aux données météorologiques et géographiques.
+                    Les opérations ci-dessous peuvent être réalisées sous Windows,
+                    Linux ou macOS.
+                </p>
+
+                <div class="callout success">
+                    <strong>Aucun changement de système n'est nécessaire.</strong><br>
+                    Conservez votre système d'exploitation habituel. Il n'est pas
+                    nécessaire d'installer Ubuntu, de créer une machine virtuelle
+                    ou de modifier le partitionnement du disque.
+                </div>
+
+                <h3>2.1. Préparer l'ordinateur</h3>
+
+                <ol>
+                    <li>Branchez l'ordinateur sur le secteur ou assurez-vous que sa batterie est suffisamment chargée.</li>
+                    <li>Fermez les applications inutiles afin de libérer de la mémoire vive.</li>
+                    <li>Vérifiez que vous disposez d'au moins 10 Go d'espace libre, idéalement 20 à 30 Go.</li>
+                    <li>Vérifiez que votre compte utilisateur peut installer un logiciel ou que vous disposez du mot de passe administrateur si nécessaire.</li>
+                    <li>Connectez une souris avec molette, particulièrement utile pour zoomer et naviguer dans les cartes.</li>
+                    <li>Pour la formation à distance, testez votre connexion Internet, votre microphone et vos écouteurs ou votre casque.</li>
+                </ol>
+
+                <h3>2.2. Créer le dossier de travail</h3>
+
+                <p>
+                    Créez dans votre dossier « Documents » un répertoire nommé
+                    <strong>FORMATION_QGIS_METEO</strong>. Tous les fichiers de la
+                    formation seront conservés dans ce répertoire. Cette organisation
+                    facilite la recherche des données et évite de perdre les liens
+                    entre les projets QGIS et les fichiers utilisés.
+                </p>
+
+                <div class="codewrap">
+                    <div class="codehead">
+                        <span>Arborescence recommandée</span>
+                        <button class="copy" type="button"
+                            data-copy="FORMATION_QGIS_METEO/
+├── donnees/
+│   ├── observations/
+│   ├── donnees_raster/
+│   ├── donnees_vectorielles/
+│   └── fonds_de_carte/
+├── projets_qgis/
+├── exercices/
+├── cartes_exportees/
+├── resultats/
+└── documentation/">
+                            Copier
+                        </button>
+                    </div>
+                    <pre><code>FORMATION_QGIS_METEO/
+├── donnees/
+│   ├── observations/
+│   ├── donnees_raster/
+│   ├── donnees_vectorielles/
+│   └── fonds_de_carte/
+├── projets_qgis/
+├── exercices/
+├── cartes_exportees/
+├── resultats/
+└── documentation/</code></pre>
+                </div>
+
+                <p>Les sous-dossiers sont destinés aux usages suivants :</p>
+                <ul>
+                    <li><strong>observations :</strong> tableaux de stations et observations météorologiques ;</li>
+                    <li><strong>donnees_raster :</strong> précipitations, températures, humidité, vent, images satellitaires et autres grilles ;</li>
+                    <li><strong>donnees_vectorielles :</strong> limites administratives, stations, localités, routes et réseaux hydrographiques ;</li>
+                    <li><strong>fonds_de_carte :</strong> fonds géographiques complémentaires ;</li>
+                    <li><strong>projets_qgis :</strong> projets enregistrés au format QGIS (.qgz) ;</li>
+                    <li><strong>exercices :</strong> fichiers de travail et consignes pratiques ;</li>
+                    <li><strong>cartes_exportees :</strong> cartes finales au format PDF, PNG ou JPEG ;</li>
+                    <li><strong>resultats :</strong> sorties des traitements et analyses spatiales ;</li>
+                    <li><strong>documentation :</strong> supports de cours et documents de référence.</li>
+                </ul>
+
+                <h3>2.3. Extraire les fichiers de formation</h3>
+
+                <p>
+                    Si les données et exercices sont fournis dans une archive ZIP,
+                    téléchargez cette archive, puis extrayez son contenu dans le
+                    dossier <strong>FORMATION_QGIS_METEO/donnees/</strong> ou dans
+                    le sous-dossier indiqué dans les consignes. Ne travaillez pas
+                    directement à l'intérieur de l'archive ZIP : les fichiers doivent
+                    d'abord être extraits.
+                </p>
+
+                <ul>
+                    <li><strong>Windows :</strong> cliquez avec le bouton droit sur le fichier ZIP, puis choisissez « Extraire tout… ».</li>
+                    <li><strong>Ubuntu/Linux :</strong> cliquez avec le bouton droit sur l'archive, puis choisissez « Extraire ici » ou « Extraire vers… ».</li>
+                    <li><strong>macOS :</strong> double-cliquez sur l'archive ZIP pour en extraire le contenu.</li>
+                </ul>
+
+                <div class="callout warning">
+                    <strong>Attention aux chemins des fichiers :</strong><br>
+                    Après extraction, ne déplacez pas séparément les données utilisées
+                    par un projet QGIS. Si les fichiers sont déplacés ou renommés,
+                    QGIS peut ne plus retrouver les couches correspondantes.
+                </div>
+
+                <h3>2.4. Bonnes pratiques de gestion des données</h3>
+
+                <ul>
+                    <li>Conservez une copie intacte des données originales.</li>
+                    <li>Travaillez sur des copies lorsque vous devez modifier un fichier.</li>
+                    <li>Évitez les noms de dossiers excessivement longs et les caractères spéciaux.</li>
+                    <li>Enregistrez régulièrement votre projet QGIS dans le dossier <strong>projets_qgis</strong>.</li>
+                    <li>Conservez le dossier des données et celui des projets dans le même répertoire principal.</li>
+                    <li>Ne supprimez pas les fichiers auxiliaires créés par QGIS pendant les exercices.</li>
+                </ul>
+
+                <h3>2.5. Préparer la participation à distance</h3>
+
+                <p>
+                    Pour suivre la démonstration tout en manipulant QGIS, il est
+                    préférable d'utiliser un ordinateur et, si possible, un second
+                    écran ou un téléphone pour afficher la visioconférence.
+                    À défaut, vous pouvez alterner entre la fenêtre de visioconférence
+                    et QGIS.
+                </p>
+
+                <ul>
+                    <li>Connectez-vous à la plateforme de visioconférence avec les informations reçues.</li>
+                    <li>Vérifiez que le microphone et les haut-parleurs fonctionnent.</li>
+                    <li>Gardez le dossier de travail facilement accessible.</li>
+                    <li>Téléchargez les supports et les données avant le début de la session lorsque cela est possible.</li>
+                </ul>
+
+            </section>
+
+
+            <!-- DONNEES DE LA FORMATION -->
+
+            <section class="card" id="donnees-formation">
+
+                <div class="kicker">À télécharger avant la session</div>
+
+                <h2>Préparation des données de la formation</h2>
+
+                <p class="lead">
+                    Deux archives de données sont mises à la disposition des participants.
+                    Veuillez les télécharger et les extraire avant le début de la formation
+                    afin de pouvoir suivre directement les manipulations pratiques dans QGIS.
+                </p>
+
+                <div class="callout warning">
+                    <strong>À faire avant la formation :</strong><br>
+                    téléchargez les deux fichiers <strong>RFE.zip</strong> et
+                    <strong>Stations data.zip</strong>, puis extrayez leur contenu
+                    dans le dossier <strong>FORMATION_QGIS_METEO/donnees/observations/</strong>.
+                </div>
+
+                <h3>1. Télécharger les deux archives depuis Google Drive</h3>
+
+                <p>
+                    Ouvrez le dossier partagé de l'AMECAM en cliquant sur le lien ci-dessous.
+                    Vous y trouverez les deux archives à télécharger.
+                </p>
+
+                <div class="resource">
+                    <div>
+                        <a href="https://drive.google.com/drive/folders/1B8ae_bThZpE-kzBe8j1KjiFLv6w-HT67?usp=drive_link"
+                           target="_blank" rel="noopener noreferrer">
+                            Ouvrir le dossier des données sur Google Drive
+                        </a>
+                        <small>
+                            Dossier partagé contenant RFE.zip et Stations data.zip.
+                        </small>
+                    </div>
+                    <span class="pill">Google Drive</span>
+                </div>
+
+                <ol>
+                    <li>Ouvrez le lien Google Drive ci-dessus.</li>
+                    <li>Repérez le fichier <strong>RFE.zip</strong>, faites un clic droit dessus, puis choisissez <strong>Télécharger</strong>.</li>
+                    <li>Répétez la même opération pour <strong>Stations data.zip</strong>.</li>
+                    <li>Attendez la fin des deux téléchargements. Selon la taille des fichiers et la qualité de votre connexion, cette opération peut prendre plusieurs minutes.</li>
+                </ol>
+
+                <div class="callout">
+                    <strong>Important :</strong><br>
+                    Téléchargez bien les deux archives. Ne vous contentez pas de télécharger
+                    un raccourci Google Drive et ne modifiez pas les noms des fichiers ZIP.
+                    Si Google Drive affiche un aperçu, utilisez l'icône de téléchargement
+                    ou le menu « Télécharger ».
+                </div>
+
+                <h3>2. Créer le dossier de destination</h3>
+
+                <p>
+                    Sur votre ordinateur, ouvrez le dossier <strong>Documents</strong>
+                    (ou l'emplacement où vous avez créé votre répertoire de formation).
+                    Vérifiez que l'arborescence suivante existe. Si le dossier
+                    <strong>observations</strong> n'existe pas encore, créez-le.
+                </p>
+
+                <div class="codewrap">
+                    <div class="codehead">
+                        <span>Emplacement attendu des données</span>
+                        <button class="copy" type="button"
+                            data-copy="FORMATION_QGIS_METEO/
+└── donnees/
+    └── observations/
+        ├── RFE/
+        └── Stations_data/">
+                            Copier
+                        </button>
+                    </div>
+                    <pre><code>FORMATION_QGIS_METEO/
+└── donnees/
+    └── observations/
+        ├── RFE/
+        └── Stations_data/</code></pre>
+                </div>
+
+                <p>
+                    Pour garder les deux jeux de données bien séparés, créez dans
+                    <strong>observations</strong> deux sous-dossiers nommés
+                    <strong>RFE</strong> et <strong>Stations_data</strong>.
+                </p>
+
+                <h3>3. Extraire les fichiers ZIP</h3>
+
+                <p>
+                    Les fichiers ZIP sont des archives compressées. Il faut extraire
+                    leur contenu avant de les utiliser dans QGIS. Ne travaillez pas
+                    directement à l'intérieur des fichiers ZIP.
+                </p>
+
+                <div class="grid">
+                    <div class="mini">
+                        <strong>Windows 10/11</strong>
+                        <ol>
+                            <li>Ouvrez le dossier où les fichiers ZIP ont été téléchargés (généralement « Téléchargements »).</li>
+                            <li>Faites un clic droit sur <strong>RFE.zip</strong>.</li>
+                            <li>Choisissez « Extraire tout… », puis indiquez le dossier <strong>FORMATION_QGIS_METEO/donnees/observations/RFE/</strong>.</li>
+                            <li>Recommencez avec <strong>Stations data.zip</strong> en choisissant le dossier <strong>Stations_data/</strong>.</li>
+                        </ol>
+                    </div>
+                    <div class="mini">
+                        <strong>Ubuntu / Linux</strong>
+                        <ol>
+                            <li>Ouvrez le gestionnaire de fichiers et repérez les deux archives téléchargées.</li>
+                            <li>Faites un clic droit sur <strong>RFE.zip</strong>, puis choisissez « Extraire vers… ».</li>
+                            <li>Sélectionnez le dossier <strong>observations/RFE/</strong>.</li>
+                            <li>Répétez l'opération pour <strong>Stations data.zip</strong> vers <strong>observations/Stations_data/</strong>.</li>
+                        </ol>
+                    </div>
+                    <div class="mini">
+                        <strong>macOS</strong>
+                        Double-cliquez sur chaque archive ZIP pour l'extraire. Déplacez ensuite le contenu extrait dans le sous-dossier correspondant : <strong>RFE</strong> ou <strong>Stations_data</strong>.
+                    </div>
+                </div>
+
+                <h3>4. Vérifier l'organisation finale</h3>
+
+                <p>
+                    À la fin de l'opération, les fichiers extraits doivent se trouver
+                    dans les deux sous-dossiers prévus. Les archives ZIP originales
+                    peuvent rester dans « Téléchargements » ou être conservées dans
+                    un dossier d'archives ; elles ne remplacent pas les fichiers extraits.
+                </p>
+
+                <div class="callout success">
+                    <strong>Vérification avant la formation</strong><br>
+                    Ouvrez <strong>FORMATION_QGIS_METEO/donnees/observations/</strong>
+                    et vérifiez que les dossiers <strong>RFE</strong> et
+                    <strong>Stations_data</strong> contiennent bien les fichiers extraits.
+                    Ne renommez pas les fichiers de données et ne les déplacez plus après
+                    cette vérification.
+                </div>
+
+                <p class="note">
+                    Si Google Drive vous demande une autorisation ou indique que vous
+                    n'avez pas accès aux fichiers, contactez l'équipe organisatrice
+                    avant le début de la formation.
+                </p>
+
+            </section>
+
+
+            <!-- LOGICIELS -->
+
+            <section class="card" id="logiciels">
+
+                <div class="kicker">Outil principal</div>
+
+                <h2>3. Logiciel nécessaire à la formation</h2>
+
+                <p>
+                    Le logiciel utilisé pendant cette formation est
+                    <strong>QGIS</strong>, un système d'information géographique
+                    libre et open source permettant de visualiser, organiser,
+                    traiter et cartographier des données géographiques.
+                    Il sera utilisé pour explorer des données météorologiques
+                    et climatiques, réaliser des opérations spatiales et produire
+                    des cartes thématiques.
+                </p>
+
+                <div class="resource">
+                    <div>
+                        <a href="https://qgis.org/download/" target="_blank" rel="noopener noreferrer">
+                            Télécharger QGIS depuis le site officiel
+                        </a>
+                        <small>
+                            Sélectionnez l'installateur correspondant à votre système
+                            d'exploitation. La version LTR (Long Term Release) est
+                            recommandée pour sa stabilité.
+                        </small>
+                    </div>
+                    <span class="pill">Indispensable</span>
+                </div>
+
+                <div class="resource">
+                    <div>
+                        <a href="https://docs.qgis.org/" target="_blank" rel="noopener noreferrer">
+                            Documentation officielle de QGIS
+                        </a>
+                        <small>
+                            Manuel utilisateur, guides et explications des outils
+                            disponibles dans QGIS.
+                        </small>
+                    </div>
+                    <span class="pill">Documentation</span>
+                </div>
+
+                <div class="callout">
+                    <strong>À savoir :</strong><br>
+                    Aucun autre logiciel de programmation n'est indispensable
+                    pour suivre les manipulations de base présentées dans ce guide.
+                    Python et les éditeurs de code peuvent être utiles dans des
+                    formations avancées, mais leur installation n'est pas requise
+                    pour utiliser QGIS dans le cadre de cette formation.
+                </div>
+
+            </section>
+
+            <!-- INSTALLATION -->
+
+            <section class="card" id="installation">
+
+                <div class="kicker">Procédure pas à pas</div>
+
+                <h2>4. Installation de QGIS</h2>
+
+                <p>
+                    Téléchargez QGIS uniquement depuis le site officiel.
+                    Choisissez l'installateur correspondant à votre système
+                    d'exploitation. Lorsque plusieurs versions sont proposées,
+                    privilégiez la version LTR (Long Term Release).
+                </p>
+
+                <div class="resource">
+                    <div>
+                        <a href="https://qgis.org/download/" target="_blank" rel="noopener noreferrer">
+                            Accéder à la page officielle de téléchargement
+                        </a>
+                        <small>Les installateurs et les instructions sont regroupés sur cette page.</small>
+                    </div>
+                    <span class="pill">Site officiel</span>
+                </div>
+
+                <h3>4.1. Installation sous Windows 10 ou Windows 11</h3>
+
+                <ol>
+                    <li>Ouvrez la page officielle de téléchargement de QGIS.</li>
+                    <li>Dans la rubrique Windows, choisissez l'installateur autonome correspondant à la version LTR.</li>
+                    <li>Attendez la fin du téléchargement du fichier d'installation.</li>
+                    <li>Ouvrez le fichier téléchargé (généralement un fichier .exe). Si Windows demande une autorisation, vérifiez que le fichier provient bien du site officiel, puis autorisez son exécution.</li>
+                    <li>Suivez l'assistant d'installation. Les options proposées par défaut conviennent généralement à une installation standard.</li>
+                    <li>Lorsque l'installation est terminée, ouvrez QGIS depuis le menu Démarrer ou le raccourci créé sur le bureau.</li>
+                </ol>
+
+                <h3>4.2. Installation sous Ubuntu</h3>
+
+                <p>
+                    Sous Ubuntu, l'installation peut être réalisée à partir du
+                    gestionnaire de logiciels ou en suivant les instructions
+                    officielles correspondant à la version d'Ubuntu utilisée.
+                    Pour éviter d'ajouter un dépôt inadapté, utilisez les
+                    instructions de la documentation officielle de QGIS.
+                </p>
+
+                <ol>
+                    <li>Ouvrez la page officielle de téléchargement de QGIS.</li>
+                    <li>Accédez aux instructions d'installation pour Linux/Ubuntu.</li>
+                    <li>Choisissez la procédure correspondant à votre version d'Ubuntu.</li>
+                    <li>Suivez les commandes et les étapes indiquées dans la documentation officielle.</li>
+                    <li>Une fois l'installation terminée, lancez QGIS depuis le menu des applications.</li>
+                </ol>
+
+                <div class="resource">
+                    <div>
+                        <a href="https://qgis.org/resources/installation-guide/" target="_blank" rel="noopener noreferrer">
+                            Guide officiel d'installation de QGIS
+                        </a>
+                        <small>Instructions détaillées selon les systèmes d'exploitation.</small>
+                    </div>
+                    <span class="pill">Guide</span>
+                </div>
+
+                <h3>4.3. Installation sous les autres distributions Linux</h3>
+
+                <p>
+                    Les utilisateurs de Debian, Fedora, openSUSE et d'autres
+                    distributions Linux doivent suivre les instructions officielles
+                    correspondant à leur distribution et à sa version. Les noms
+                    des paquets et les commandes peuvent varier d'une distribution
+                    à l'autre.
+                </p>
+
+                <h3>4.4. Installation sous macOS</h3>
+
+                <ol>
+                    <li>Ouvrez la page officielle de téléchargement de QGIS.</li>
+                    <li>Sélectionnez la version destinée à macOS et compatible avec votre ordinateur.</li>
+                    <li>Téléchargez le fichier proposé et ouvrez-le.</li>
+                    <li>Suivez les instructions d'installation affichées à l'écran.</li>
+                    <li>Lancez QGIS depuis le dossier Applications.</li>
+                </ol>
+
+                <h3>4.5. Premier démarrage</h3>
+
+                <p>
+                    Au premier lancement, patientez pendant le chargement des
+                    composants. L'interface principale de QGIS doit apparaître
+                    avec une zone de carte, un panneau de couches et les barres
+                    d'outils. L'apparence peut légèrement varier selon la version
+                    et le système d'exploitation.
+                </p>
+
+                <div class="callout success">
+                    <strong>Installation terminée :</strong><br>
+                    QGIS est prêt lorsque l'application s'ouvre normalement et
+                    que l'interface principale est visible, sans message d'erreur
+                    empêchant son utilisation.
+                </div>
+
+                <div class="callout warning">
+                    <strong>Conseil :</strong><br>
+                    N'installez pas plusieurs versions de QGIS sans nécessité.
+                    Si une ancienne version est déjà présente et fonctionne,
+                    vérifiez d'abord la compatibilité et les consignes de la
+                    formation avant de la remplacer.
+                </div>
+
+            </section>
+
+            <!-- CONFIGURATION -->
+
+            <section class="card" id="configuration">
+
+                <div class="kicker">Paramétrage initial</div>
+
+                <h2>5. Configuration de QGIS</h2>
+
+                <p>
+                    Après l'installation, quelques réglages simples permettent
+                    de préparer QGIS à la manipulation de données météorologiques
+                    et géographiques. Les intitulés des menus peuvent varier
+                    légèrement selon la version et la langue de l'interface.
+                </p>
+
+                <h3>5.1. Vérifier la langue de l'interface</h3>
+
+                <p>
+                    QGIS peut être utilisé dans plusieurs langues. Pour cette
+                    formation, une interface en français est pratique, mais
+                    l'interface anglaise convient également. Les noms de certains
+                    menus peuvent donc différer des termes utilisés dans les
+                    explications.
+                </p>
+
+                <h3>5.2. Vérifier le système de coordonnées du projet</h3>
+
+                <p>
+                    Le système de coordonnées de référence (SCR ou CRS) indique
+                    comment les positions géographiques sont représentées.
+                    Pour les données géographiques couvrant le Cameroun ou
+                    l'Afrique, les coordonnées géographiques en WGS 84
+                    (EPSG:4326) sont fréquemment rencontrées. Le SCR du projet
+                    doit toutefois être choisi en fonction des données et de
+                    l'objectif cartographique.
+                </p>
+
+                <ol>
+                    <li>Ouvrez QGIS et observez l'indication du SCR dans la partie inférieure droite de la fenêtre.</li>
+                    <li>Cliquez sur cette indication pour ouvrir les propriétés du système de coordonnées du projet.</li>
+                    <li>Recherchez « EPSG:4326 – WGS 84 » si l'exercice utilise des coordonnées géographiques en longitude et latitude.</li>
+                    <li>Sélectionnez le SCR approprié et validez. Si les données de l'exercice utilisent un autre SCR, choisissez celui qui correspond aux consignes.</li>
+                </ol>
+
+                <div class="callout warning">
+                    <strong>Important :</strong><br>
+                    Ne choisissez pas systématiquement EPSG:4326 pour tous les traitements.
+                    Un SCR projeté peut être plus approprié pour mesurer des distances,
+                    des surfaces ou réaliser certaines analyses. Vérifiez toujours
+                    le SCR des données et l'objectif de l'opération.
+                </div>
+
+                <h3>5.3. Enregistrer le projet</h3>
+
+                <ol>
+                    <li>Dans QGIS, ouvrez le menu « Projet » puis choisissez « Enregistrer sous… ».</li>
+                    <li>Accédez au dossier <strong>FORMATION_QGIS_METEO/projets_qgis/</strong>.</li>
+                    <li>Donnez au projet un nom explicite, par exemple <strong>premier_projet_qgis.qgz</strong>.</li>
+                    <li>Enregistrez le projet. Pensez à utiliser régulièrement Ctrl + S sous Windows/Linux ou Cmd + S sous macOS.</li>
+                </ol>
+
+                <h3>5.4. Conserver des chemins de données faciles à retrouver</h3>
+
+                <p>
+                    Lorsque vous enregistrez un projet dans le dossier
+                    <strong>projets_qgis</strong>, conservez le dossier
+                    <strong>donnees</strong> dans le répertoire principal
+                    <strong>FORMATION_QGIS_METEO</strong>. Évitez de déplacer
+                    ou de renommer les données après leur ajout dans QGIS.
+                    Cette organisation facilite la réouverture du projet
+                    et la localisation de ses couches.
+                </p>
+
+                <h3>5.5. Extensions QGIS</h3>
+
+                <p>
+                    Les extensions ajoutent des fonctionnalités à QGIS.
+                    Elles ne sont pas toutes nécessaires et certaines dépendent
+                    d'une connexion Internet. N'installez une extension que si
+                    elle est demandée dans un exercice ou recommandée dans les
+                    supports de formation.
+                </p>
+
+                <ol>
+                    <li>Ouvrez le menu « Extensions » puis « Installer/Gérer les extensions ».</li>
+                    <li>Recherchez le nom exact de l'extension demandée.</li>
+                    <li>Vérifiez sa description et son éditeur.</li>
+                    <li>Installez-la uniquement si elle est nécessaire à l'exercice.</li>
+                </ol>
+
+            </section>
+
+            <!-- VERIFICATION -->
+
+            <section class="card" id="verification">
+
+                <div class="kicker">Contrôle final</div>
+
+                <h2>6. Vérifier que QGIS fonctionne</h2>
+
+                <p>
+                    Effectuez les vérifications suivantes avant la formation.
+                    Elles permettent de s'assurer que le logiciel démarre,
+                    qu'un projet peut être créé et que les fichiers peuvent
+                    être enregistrés.
+                </p>
+
+                <h3>6.1. Test de démarrage et de création d'un projet</h3>
+
+                <ol>
+                    <li>Lancez QGIS depuis le menu des applications.</li>
+                    <li>Vérifiez que l'interface principale s'affiche correctement.</li>
+                    <li>Dans le menu « Projet », sélectionnez « Nouveau ».</li>
+                    <li>Dans le menu « Projet », choisissez « Enregistrer sous… ».</li>
+                    <li>Enregistrez le fichier sous le nom <strong>test_qgis.qgz</strong> dans le dossier <strong>FORMATION_QGIS_METEO/projets_qgis/</strong>.</li>
+                    <li>Fermez le projet puis ouvrez à nouveau le fichier enregistré.</li>
+                </ol>
+
+                <h3>6.2. Résultats attendus</h3>
+
+                <div class="tablewrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Vérification</th>
+                                <th>Résultat attendu</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Démarrage de QGIS</td>
+                                <td>L'interface principale s'ouvre sans erreur bloquante.</td>
+                            </tr>
+                            <tr>
+                                <td>Création d'un projet</td>
+                                <td>Un nouveau projet vide est créé.</td>
+                            </tr>
+                            <tr>
+                                <td>Enregistrement</td>
+                                <td>Le fichier test_qgis.qgz est présent dans le dossier projets_qgis.</td>
+                            </tr>
+                            <tr>
+                                <td>Réouverture</td>
+                                <td>Le projet enregistré s'ouvre à nouveau dans QGIS.</td>
+                            </tr>
+                            <tr>
+                                <td>Accès aux données</td>
+                                <td>Les fichiers fournis pour la formation peuvent être localisés dans le dossier donnees.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="callout success">
+                    <strong>Votre poste est prêt.</strong><br>
+                    Si QGIS démarre correctement et si le projet de test peut être
+                    enregistré puis rouvert, vous pouvez participer aux travaux
+                    pratiques. Les données et extensions propres aux exercices
+                    seront utilisées selon les consignes de la formation.
+                </div>
+
+            </section>
+
+            <!-- DEPANNAGE -->
+
+            <section class="card" id="depannage">
+
+                <div class="kicker">Aide pratique</div>
+
+                <h2>7. Problèmes fréquents et solutions</h2>
+
+                <div class="tablewrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Problème constaté</th>
+                                <th>Cause possible</th>
+                                <th>Solution</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Le fichier d'installation ne se télécharge pas.</td>
+                                <td>Connexion Internet instable ou téléchargement interrompu.</td>
+                                <td>Vérifiez la connexion et relancez le téléchargement depuis le site officiel de QGIS.</td>
+                            </tr>
+                            <tr>
+                                <td>Windows empêche le lancement de l'installateur.</td>
+                                <td>Fichier non téléchargé complètement ou avertissement de sécurité.</td>
+                                <td>Vérifiez l'origine du fichier et téléchargez-le à nouveau depuis le site officiel. N'exécutez pas un fichier provenant d'une source inconnue.</td>
+                            </tr>
+                            <tr>
+                                <td>L'installation nécessite un mot de passe administrateur.</td>
+                                <td>Le compte utilisé ne dispose pas des autorisations nécessaires.</td>
+                                <td>Demandez l'assistance de l'administrateur de l'ordinateur ou du service informatique.</td>
+                            </tr>
+                            <tr>
+                                <td>QGIS ne démarre pas ou se ferme immédiatement.</td>
+                                <td>Installation incomplète, dépendance manquante ou incompatibilité.</td>
+                                <td>Redémarrez l'ordinateur, puis vérifiez l'installation. Si le problème persiste, consultez la documentation officielle ou demandez de l'assistance.</td>
+                            </tr>
+                            <tr>
+                                <td>Une couche affiche « source de données introuvable ».</td>
+                                <td>Le fichier a été déplacé, renommé ou n'a pas été extrait de l'archive.</td>
+                                <td>Vérifiez l'emplacement du fichier et ajoutez à nouveau la couche depuis le dossier donnees.</td>
+                            </tr>
+                            <tr>
+                                <td>Les données ne s'affichent pas correctement.</td>
+                                <td>Format non pris en charge, fichier incomplet ou SCR mal interprété.</td>
+                                <td>Vérifiez le format, l'intégrité du fichier et son système de coordonnées.</td>
+                            </tr>
+                            <tr>
+                                <td>Une extension ne s'installe pas.</td>
+                                <td>Connexion Internet indisponible ou extension incompatible avec la version de QGIS.</td>
+                                <td>Vérifiez la connexion, la compatibilité et la version de QGIS. L'extension n'est pas nécessaire si elle n'est pas demandée dans l'exercice.</td>
+                            </tr>
+                            <tr>
+                                <td>Le projet ne retrouve plus certaines couches.</td>
+                                <td>Les données ont été déplacées ou renommées après l'enregistrement du projet.</td>
+                                <td>Replacez les données dans leur emplacement initial ou indiquez à QGIS le nouvel emplacement des fichiers.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="callout warning">
+                    <strong>Avant de réinstaller QGIS :</strong><br>
+                    Conservez vos projets et vos données. Une réinstallation du logiciel
+                    ne doit pas entraîner la suppression de vos dossiers de travail.
+                </div>
+
+            </section>
+
+            <!-- RESSOURCES -->
+
+            <section class="card" id="ressources">
+
+                <div class="kicker">Pour apprendre et pratiquer</div>
+
+                <h2>8. Ressources pédagogiques et téléchargements</h2>
+
+                <p>
+                    Les ressources suivantes permettent de retrouver le logiciel,
+                    sa documentation et des données utiles à l'apprentissage des
+                    systèmes d'information géographique. Les données spécifiques
+                    aux exercices sont à utiliser en priorité lorsqu'elles sont
+                    fournies dans le cadre de la formation.
+                </p>
+
+                <div class="resource">
+                    <div>
+                        <a href="https://qgis.org/download/" target="_blank" rel="noopener noreferrer">Téléchargement de QGIS</a>
+                        <small>Installateurs officiels pour Windows, Linux et macOS.</small>
+                    </div>
+                    <span class="pill">Logiciel</span>
+                </div>
+
+                <div class="resource">
+                    <div>
+                        <a href="https://docs.qgis.org/" target="_blank" rel="noopener noreferrer">Documentation officielle de QGIS</a>
+                        <small>Manuel utilisateur et documentation des fonctionnalités.</small>
+                    </div>
+                    <span class="pill">Guide</span>
+                </div>
+
+                <div class="resource">
+                    <div>
+                        <a href="https://qgis.org/resources/installation-guide/" target="_blank" rel="noopener noreferrer">Guide d'installation de QGIS</a>
+                        <small>Instructions d'installation adaptées aux différents systèmes.</small>
+                    </div>
+                    <span class="pill">Installation</span>
+                </div>
+
+                <div class="resource">
+                    <div>
+                        <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>
+                        <small>Données géographiques publiques pour la cartographie à petite échelle.</small>
+                    </div>
+                    <span class="pill">Données SIG</span>
+                </div>
+
+                <div class="resource">
+                    <div>
+                        <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>
+                        <small>Données géographiques collaboratives. Respectez les conditions d'utilisation et d'attribution.</small>
+                    </div>
+                    <span class="pill">Cartographie</span>
+                </div>
+
+                <div class="callout">
+                    <strong>Utilisation des données météorologiques :</strong><br>
+                    Pour chaque jeu de données utilisé, conservez le nom de la source,
+                    la variable, la période, la résolution spatiale et temporelle,
+                    le système de coordonnées ainsi que les conditions de licence.
+                    Ces informations sont essentielles pour interpréter correctement
+                    les cartes et assurer la traçabilité des analyses.
+                </div>
+
+            </section>
+
+            <!-- ASSISTANCE -->
+
+            <section class="card" id="support">
+
+                <div class="kicker">Contact</div>
+
+                <h2>9. Assistance et informations complémentaires</h2>
+
+                <p>
+                    En cas de difficulté lors de l'installation ou de l'utilisation
+                    de QGIS, préparez les informations suivantes avant de demander
+                    de l'aide : système d'exploitation et version, version de QGIS,
+                    message d'erreur exact et opération effectuée au moment du problème.
+                    Une capture d'écran peut également faciliter le diagnostic.
+                </p>
+
+                <div class="grid">
+                    <div class="mini">
+                        <strong>Organisation</strong>
+                        Association des Météorologues du Cameroun (AMECAM)
+                    </div>
+                    <div class="mini">
+                        <strong>Responsable technique</strong>
+                        NDICHOUT MOLOU Emmanuel Lamblun<br>
+                        Ingénieur de la Météorologie<br>
+                        Téléphone : +237 655351500<br>
+                        Courriel : <a href="mailto:ndilou3005@gmail.com">ndilou3005@gmail.com</a>
+                    </div>
+                </div>
+
+                <div class="callout">
+                    <strong>Pour obtenir une assistance efficace :</strong><br>
+                    indiquez le nom du logiciel, la version utilisée, le système
+                    d'exploitation et les étapes qui ont conduit au problème.
+                    Ne transmettez jamais vos mots de passe ou informations
+                    confidentielles.
+                </div>
+
+                <p class="note">
+                    Guide pratique de préparation à la formation « QGIS pour
+                    météorologiste » · AMECAM · Décembre 2026.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- PIED DE PAGE -->
+
+    <footer class="footer">
+
+        <strong>
+            AMECAM — Association des Météorologues du Cameroun
+        </strong>
+
+        <br>
+
+        Formation QGIS pour météorologistes · Documentation et partage des connaissances
+
+        <br>
+
+        <a class="backtop" href="#top">
+            Retour en haut ↑
+        </a>
+
+    </footer>
+
+    <!-- SCRIPT POUR LES BOUTONS COPIER -->
+
+    <script>
+        document.querySelectorAll("[data-copy]").forEach(button => {
+
+            button.addEventListener("click", async () => {
+
+                const originalText = button.textContent;
+
+                try {
+
+                    await navigator.clipboard.writeText(button.dataset.copy);
+
+                    button.textContent = "Copié !";
+
+                    setTimeout(() => {
+                        button.textContent = originalText;
+                    }, 1400);
+
+                } catch (error) {
+
+                    button.textContent = "Copie indisponible";
+
+                    setTimeout(() => {
+                        button.textContent = originalText;
+                    }, 1800);
+
+                }
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>
